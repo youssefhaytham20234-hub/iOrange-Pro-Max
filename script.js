@@ -1,35 +1,47 @@
-// Variables to store cart count and total price
+// Cart variables
 let cartCount = 0;
 let cartTotal = 0;
 
-// Function to add a product to the cart with a flying animation
+// Toggle mobile hamburger menu
+function toggleMenu() {
+  let navLinks = document.getElementById("nav-links");
+  navLinks.classList.toggle("open");
+}
+
+// Close mobile menu when a link is tapped
+function closeMenu() {
+  let navLinks = document.getElementById("nav-links");
+  navLinks.classList.remove("open");
+}
+
+// Add product to cart with flying photo thumbnail animation
 function addToCart(productName, price, buttonElement) {
-  // Find the product icon inside the clicked card or table column
-  let container = buttonElement.parentElement;
-  let iconElement = container.querySelector(".icon, .table-icon");
+  let container = buttonElement.closest(".card, th");
+  let imgElement = container.querySelector("img");
   let cartBox = document.getElementById("cart-box");
 
-  // Get screen positions of the icon and the top-right cart box
-  let startPos = iconElement.getBoundingClientRect();
+  let startPos = imgElement.getBoundingClientRect();
   let endPos = cartBox.getBoundingClientRect();
 
-  // Create a temporary floating emoji copy
-  let flyer = document.createElement("div");
-  flyer.innerText = iconElement.innerText;
-  flyer.className = "flying-item";
-  flyer.style.left = startPos.left + "px";
-  flyer.style.top = startPos.top + "px";
+  // Create a flying thumbnail copy of the actual product photo
+  let flyer = document.createElement("img");
+  flyer.src = imgElement.src;
+  flyer.className = "flying-img";
+  flyer.style.left = startPos.left + startPos.width / 2 - 35 + "px";
+  flyer.style.top = startPos.top + startPos.height / 2 - 35 + "px";
   document.body.appendChild(flyer);
 
-  // Move the floating emoji to the cart position
-  setTimeout(function () {
-    flyer.style.left = endPos.left + 20 + "px";
-    flyer.style.top = endPos.top + "px";
-    flyer.style.transform = "scale(0.3)";
-    flyer.style.opacity = "0.2";
-  }, 20);
+  // Animate thumbnail toward the cart box
+  requestAnimationFrame(function () {
+    flyer.style.left = endPos.left + endPos.width / 2 - 15 + "px";
+    flyer.style.top = endPos.top + endPos.height / 2 - 15 + "px";
+    flyer.style.width = "30px";
+    flyer.style.height = "30px";
+    flyer.style.opacity = "0.25";
+    flyer.style.transform = "rotate(12deg)";
+  });
 
-  // When the animation finishes (after 0.7s), update the cart and bounce it
+  // Update cart count, total, and bounce animation when flyer arrives
   setTimeout(function () {
     flyer.remove();
 
@@ -41,7 +53,6 @@ function addToCart(productName, price, buttonElement) {
     document.getElementById("cart-message").innerText =
       productName + " ($" + price + ") was added to your cart!";
 
-    // Trigger the blue pop animation on the cart box
     cartBox.classList.add("bump");
     setTimeout(function () {
       cartBox.classList.remove("bump");
@@ -49,23 +60,21 @@ function addToCart(productName, price, buttonElement) {
   }, 700);
 }
 
-// Function to filter products by category
+// Filter products by category
 function filterProducts(category, clickedButton) {
   let cards = document.getElementsByClassName("card");
   let buttons = document.getElementsByClassName("filter-btn");
 
-  // Highlight the active button
   for (let i = 0; i < buttons.length; i++) {
     buttons[i].classList.remove("active");
   }
   clickedButton.classList.add("active");
 
-  // Show or hide cards based on category
   for (let i = 0; i < cards.length; i++) {
     let cardCategory = cards[i].getAttribute("data-category");
 
     if (category === "all" || cardCategory === category) {
-      cards[i].style.display = "block";
+      cards[i].style.display = "flex";
     } else {
       cards[i].style.display = "none";
     }
