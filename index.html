@@ -3,92 +3,143 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>iOrange🍊-Products</title>
+  <title>iOrange 🍊 - Apple Products</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- Navigation Bar -->
   <nav class="navbar">
-    <div class="logo"> iOrange🍊</div>
-    <ul class="nav-links">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#products">Products</a></li>
-      <li><a href="#compare">Compare</a></li>
-    </ul>
-    <div class="cart-box" id="cart-box">
-      Cart: <span id="cart-count">0</span> items ($<span id="cart-total">0</span>)
+    <div class="nav-inner">
+      <div class="logo">iOrange 🍊</div>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#products" onclick="closeMenu()">Products</a></li>
+        <li><a href="#compare" onclick="closeMenu()">Compare</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <div class="cart-box" id="cart-box">
+          Cart: <span id="cart-count">0</span> ($<span id="cart-total">0</span>)
+        </div>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" onclick="toggleMenu()">
+          ☰
+        </button>
+      </div>
     </div>
   </nav>
 
   <!-- Hero Section -->
   <header id="home" class="hero">
-    <h1>iPhone 18 Pro</h1>
-    <p>Titanium design. Powerful A20 Pro chip. Pro camera system.</p>
-    <p class="hero-price">From $999</p>
-    <a href="#products" class="btn">Shop Now</a>
+    <div class="hero-content">
+      <p class="hero-eyebrow">New Release</p>
+      <h1>iPhone 18 Pro</h1>
+      <p class="hero-subtitle">Titanium design. Powerful A20 Pro chip. Pro camera system.</p>
+      <p class="hero-price">From $999</p>
+      <div class="hero-actions">
+        <a href="#products" class="btn">Shop Now</a>
+        <a href="#compare" class="btn btn-outline">Compare Models</a>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <img
+        src="iphone-18-pro_overview__bl9no3txkonm_og.png"
+        alt="iPhone Pro showcase"
+        class="hero-img"
+      >
+    </div>
   </header>
 
   <!-- Products Section -->
   <section id="products" class="section">
-    <h2>Our Products</h2>
+    <h1>Our Products</h1>
 
-    <!-- Category Filter Buttons -->
-    <div class="filter-buttons">
-      <button class="filter-btn active" onclick="filterProducts('all', this)">All</button>
-      <button class="filter-btn" onclick="filterProducts('phone', this)">Phones</button>
-      <button class="filter-btn" onclick="filterProducts('laptop', this)">Laptops</button>
-      <button class="filter-btn" onclick="filterProducts('audio', this)">Audio</button>
-    </div>
 
     <!-- Product Grid -->
     <div class="product-grid">
       <div class="card" data-category="phone">
-        <div class="icon">📱</div>
+        <div class="img-wrap">
+          <img
+            src="Gemini_Generated_Image_03cd9dafcc9232f0.jpeg"
+            alt="iPhone 18 Pro"
+            class="product-img"
+          >
+        </div>
         <h3>iPhone 18 Pro</h3>
         <p class="desc">6.3-inch display, 256GB storage, Titanium finish.</p>
         <p class="price">$999</p>
-        <button class="btn" onclick="addToCart('iPhone 18 Pro', 999, this)">Add to Cart</button>
+        <button class="btn full-btn" onclick="addToCart('iPhone 18 Pro', 999, this)">Add to Cart</button>
       </div>
 
       <div class="card" data-category="phone">
-        <div class="icon">📱</div>
-        <h3>iPhone 18</h3>
-        <p class="desc">6.1-inch display, 128GB storage, Aluminum design.</p>
+        <div class="img-wrap">
+          <img
+            src="iphone-duo.avif"
+            alt="iPhone Duo"
+            class="product-img"
+          >
+        </div>
+        <h3>iPhone Duo</h3>
+        <p class="desc">Dual-screen foldable design, 256GB storage, Aluminum frame.</p>
         <p class="price">$799</p>
-        <button class="btn" onclick="addToCart('iPhone 18', 799, this)">Add to Cart</button>
+        <button class="btn full-btn" onclick="addToCart('iPhone Duo', 799, this)">Add to Cart</button>
       </div>
 
       <div class="card" data-category="laptop">
-        <div class="icon">💻</div>
+        <div class="img-wrap">
+          <img
+            src="Apple-MacBook-Air-13-inch-M4-Chip-with-10-Core-CPU-8-Core-GPU-16GB-256GB-SSD_4937_1.webp"
+            alt="MacBook Air M4"
+            class="product-img"
+          >
+        </div>
         <h3>MacBook Air M4</h3>
         <p class="desc">13-inch Liquid Retina, 16GB RAM, 512GB SSD.</p>
         <p class="price">$1099</p>
-        <button class="btn" onclick="addToCart('MacBook Air M4', 1099, this)">Add to Cart</button>
+        <button class="btn full-btn" onclick="addToCart('MacBook Air M4', 1099, this)">Add to Cart</button>
       </div>
 
       <div class="card" data-category="laptop">
-        <div class="icon">💻</div>
+        <div class="img-wrap">
+          <img
+            src="Apple-MacBook-Pro-14-inch-M5-Chip-with-10-Core-CPU-10-Core-GPU-16GB-512GB-SSD-Storage-_7150_1.webp"
+            alt="MacBook Pro 14 inch"
+            class="product-img"
+          >
+        </div>
         <h3>MacBook Pro 14"</h3>
         <p class="desc">M4 Pro chip, 18GB RAM, 512GB SSD, Space Black.</p>
         <p class="price">$1599</p>
-        <button class="btn" onclick="addToCart('MacBook Pro 14', 1599, this)">Add to Cart</button>
+        <button class="btn full-btn" onclick="addToCart('MacBook Pro 14', 1599, this)">Add to Cart</button>
       </div>
 
       <div class="card" data-category="audio">
-        <div class="icon">🎧</div>
+        <div class="img-wrap">
+          <img
+            src="airpodspro2.jpg"
+            alt="AirPods Pro 2"
+            class="product-img"
+          >
+        </div>
         <h3>AirPods Pro 2</h3>
         <p class="desc">Active Noise Cancellation and USB-C charging case.</p>
         <p class="price">$249</p>
-        <button class="btn" onclick="addToCart('AirPods Pro 2', 249, this)">Add to Cart</button>
+        <button class="btn full-btn" onclick="addToCart('AirPods Pro 2', 249, this)">Add to Cart</button>
       </div>
 
       <div class="card" data-category="audio">
-        <div class="icon">🎧</div>
+        <div class="img-wrap">
+          <img
+            src="landscape-front.png"
+            alt="AirPods Max"
+            class="product-img"
+          >
+        </div>
         <h3>AirPods Max</h3>
         <p class="desc">Over-ear headphones with spatial audio.</p>
         <p class="price">$549</p>
-        <button class="btn" onclick="addToCart('AirPods Max', 549, this)">Add to Cart</button>
+        <button class="btn full-btn" onclick="addToCart('AirPods Max', 549, this)">Add to Cart</button>
       </div>
     </div>
 
@@ -98,57 +149,76 @@
 
   <!-- Compare Table Section -->
   <section id="compare" class="section gray-bg">
-    <h2>Compare Models</h2>
-    <p class="compare-subtitle">Find the right Apple device for you.</p>
+    <div class="section-inner">
+      <h2>Compare Models</h2>
+      <p class="compare-subtitle">Find the right Apple device for you.</p>
 
-    <div class="table-container">
-      <table class="apple-table">
-        <tr>
-          <th></th>
-          <th>
-            <div class="table-icon">📱</div>
-            <div class="model-name">iPhone 18</div>
-            <div class="model-price">From $799</div>
-            <button class="btn small-btn" onclick="addToCart('iPhone 18', 799, this)">Buy</button>
-          </th>
-          <th>
-            <div class="table-icon">📱</div>
-            <div class="model-name">iPhone 18 Pro</div>
-            <div class="model-price">From $999</div>
-            <button class="btn small-btn" onclick="addToCart('iPhone 18 Pro', 999, this)">Buy</button>
-          </th>
-          <th>
-            <div class="table-icon">💻</div>
-            <div class="model-name">MacBook Air M4</div>
-            <div class="model-price">From $1099</div>
-            <button class="btn small-btn" onclick="addToCart('MacBook Air M4', 1099, this)">Buy</button>
-          </th>
-        </tr>
-        <tr>
-          <td class="feature-label">Screen Size</td>
-          <td><strong>6.1"</strong><br>Super Retina display</td>
-          <td><strong>6.3"</strong><br>ProMotion display</td>
-          <td><strong>13.6"</strong><br>Liquid Retina display</td>
-        </tr>
-        <tr>
-          <td class="feature-label">Chip</td>
-          <td><strong>A19 Chip</strong><br>Fast everyday speed</td>
-          <td><strong>A20 Pro Chip</strong><br>Pro-level performance</td>
-          <td><strong>Apple M4</strong><br>Next-gen laptop power</td>
-        </tr>
-        <tr>
-          <td class="feature-label">Battery Life</td>
-          <td><strong>Up to 22 hrs</strong><br>Video playback</td>
-          <td><strong>Up to 27 hrs</strong><br>Video playback</td>
-          <td><strong>Up to 18 hrs</strong><br>All-day battery</td>
-        </tr>
-      </table>
+      <div class="table-container">
+        <table class="apple-table">
+          <thead>
+            <tr>
+              <th></th>
+              <th>
+                <img
+                  src="iphone-duo.avif"
+                  alt="iPhone Duo"
+                  class="table-thumb"
+                >
+                <div class="model-name">iPhone Duo</div>
+                <div class="model-price">From $799</div>
+                <button class="btn small-btn" onclick="addToCart('iPhone Duo', 799, this)">Buy</button>
+              </th>
+              <th>
+                <img
+                  src="Gemini_Generated_Image_03cd9dafcc9232f0.jpeg"
+                  alt="iPhone 18 Pro"
+                  class="table-thumb"
+                >
+                <div class="model-name">iPhone 18 Pro</div>
+                <div class="model-price">From $999</div>
+                <button class="btn small-btn" onclick="addToCart('iPhone 18 Pro', 999, this)">Buy</button>
+              </th>
+              <th>
+                <img
+                  src="Apple-MacBook-Air-13-inch-M4-Chip-with-10-Core-CPU-8-Core-GPU-16GB-256GB-SSD_4937_1.webp"
+                  alt="MacBook Air M4"
+                  class="table-thumb"
+                >
+                <div class="model-name">MacBook Air M4</div>
+                <div class="model-price">From $1099</div>
+                <button class="btn small-btn" onclick="addToCart('MacBook Air M4', 1099, this)">Buy</button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="feature-label">Screen Size</td>
+              <td><strong>7.6"</strong><span>Dual-screen layout</span></td>
+              <td><strong>6.3"</strong><span>ProMotion display</span></td>
+              <td><strong>13.6"</strong><span>Liquid Retina display</span></td>
+            </tr>
+            <tr>
+              <td class="feature-label">Chip</td>
+              <td><strong>A20 Pro Chip</strong><span>Fast everyday speed</span></td>
+              <td><strong>A20 Pro Chip</strong><span>Pro-level performance</span></td>
+              <td><strong>Apple M4 Chip</strong><span>Next-gen laptop power</span></td>
+            </tr>
+            <tr>
+              <td class="feature-label">Battery Life</td>
+              <td><strong>Up to 22 hrs</strong><span>Video playback</span></td>
+              <td><strong>Up to 27 hrs</strong><span>Video playback</span></td>
+              <td><strong>Up to 18 hrs</strong><span>All-day battery</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mobile-scroll-hint">Swipe table sideways on small screens →</p>
     </div>
   </section>
 
   <!-- Footer -->
   <footer>
-    <p>iOrange🍊 &copy; 2026 | Created by Youssef</p>
+    <p>iOrange 🍊 &copy; 2026 | Created by Youssef</p>
   </footer>
 
   <script src="script.js"></script>
